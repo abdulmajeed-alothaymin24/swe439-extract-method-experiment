@@ -4,7 +4,7 @@ This directory is measurement-tool input, not application production code or an 
 
 `Mixed`: three declared instance methods use `{x}`, `{x}`, `{y}`. Constructor and static method are excluded by the course instrument. P=2, Q=1, LCOM2=1.
 
-`Empty`: two declared instance methods use no instance fields. Slide 21 explicitly makes P empty when every field set is empty. Course LCOM2=0. CK does not implement that special case.
+`Empty`: two declared instance methods use no instance fields. Slide 23 explicitly makes P empty when every field set is empty. Course LCOM2=0. CK does not implement that special case.
 
 `Neighbor` references `Mixed`, so the course instrument's symmetric project-type CBO is 1 for both classes.
 

@@ -13,19 +13,19 @@ CK emits rows for enums as well as classes. Use `type=class` for the regular-cla
 | Measure | Actual operational definition | Relation to SWE 439 |
 |---|---|---|
 | CK `cbo` | `CBO.java` accumulates distinct referenced/resolved type names from declarations, instantiation, calls, returns, casts, annotations and similar AST uses. Resolved `java.*`, `javax.*` and primitive types are excluded. It cleans duplicate simple/qualified spellings. | Primarily outgoing type dependencies, not the course's symmetric incoming/outgoing union. The implementation does not explicitly remove the current class from its set, so some self-typed constructs can also contribute. |
-| CK `cboModified` | `CKClassResult.getCboModified()` uses `CouplingExtras.getValueCBOClass()`: incoming set size **plus** outgoing set size, gathered by `Coupling.java`. | A sum is not a union: a class related in both directions can be counted twice. Do not substitute this column for slide 11's CBO. |
-| Course-style CBO in `Measure.java` | Resolve source identifiers/member references using the JDK compiler. Gather declared-type dependencies from fields, locals, signatures, inheritance, calls and type references. Retain only production declared types; remove self; find reverse edges; count `outgoing ∪ incoming`. The universe includes project enums but excludes JDK/test/tool types. | Implements slide 11's symmetric-union principle under an explicitly bounded project-type scope. It is an operationalization, not a claim that the slides specify every parser or library-inclusion detail. |
+| CK `cboModified` | `CKClassResult.getCboModified()` uses `CouplingExtras.getValueCBOClass()`: incoming set size **plus** outgoing set size, gathered by `Coupling.java`. | A sum is not a union: a class related in both directions can be counted twice. Do not substitute this column for slide 13's CBO. |
+| Course-style CBO in `Measure.java` | Resolve source identifiers/member references using the JDK compiler. Gather declared-type dependencies from fields, locals, signatures, inheritance, calls and type references. Retain only production declared types; remove self; find reverse edges; count `outgoing ∪ incoming`. The universe includes project enums but excludes JDK/test/tool types. | Implements slide 13's symmetric-union principle under an explicitly bounded project-type scope. It is an operationalization, not a claim that the slides specify every parser or library-inclusion detail. |
 
 `course-metrics.csv` contains outgoing/incoming sets so the union can be inspected. A bidirectional relationship counts once in this course-style number. Keep the universe and scope unchanged before/after. The fixed-class fixture demonstrates that `Neighbor → Mixed` gives each class CBO 1. An import alone is not a dependency in the course instrument; actual class-tree type references are resolved. It is static analysis, not runtime tracing or whole-program reflection analysis.
 
 ## Cohesion: course LCOM2 versus CK
 
-The attached **05_Object-oriented design metrics_Niazi_v2.pptx**, slides 21–24, defines instance-field sets `I_i` for methods. For unordered method pairs:
+The attached **05_Object-oriented design metrics_Niazi_v2.pptx**, slides 23–26, defines instance-field sets `I_i` for methods. For unordered method pairs:
 
 - P: pairs whose field-set intersection is empty.
 - Q: pairs whose intersection is nonempty.
 - LCOM2: `max(|P| − |Q|, 0)`.
-- **Slide 21 additionally says that if every field set is empty, P is empty.** Therefore that special case yields LCOM2 0, rather than the number of method pairs.
+- **Slide 23 additionally says that if every field set is empty, P is empty.** Therefore that special case yields LCOM2 0, rather than the number of method pairs.
 
 The `Measure.java` course convention uses declared instance methods of every visibility, excluding constructors, static methods and inherited methods. It counts direct reads/writes of fields declared by the measured class, resolves actual field symbols, and excludes static fields. It does not propagate a helper's field accesses into its caller. Empty methods paired with nonempty methods still contribute unrelated pairs; the all-empty exception applies only when every set is empty. Fewer than two considered methods yields zero. The slides do not specify all constructor/static/transitive details, so these choices are recorded here and must remain fixed for treatment measurements.
 
@@ -38,7 +38,7 @@ At pinned commit `8a1ef916d597d33ad619d748b616bb7dbc3f0c36`, `LCOM.java` does us
 1. It collects source `MethodDeclaration` nodes, including explicit constructors and static methods.
 2. Its declared-field-name collection includes static fields; it does not implement the course's instance-only convention.
 3. It matches `SimpleName` text to declared field names, rather than requiring an exact resolved instance-field binding. Shadowed names can therefore affect the result.
-4. It **does not implement slide 21's all-empty-field-set exception**.
+4. It **does not implement slide 23's all-empty-field-set exception**.
 
 The executed fixture in `tools/instrument-fixture` is a concrete distinction: `Empty` has two methods touching no instance fields; course LCOM2 is **0**, while the actual CK `lcom` output is **1**. The checks and both outputs are retained in `tools/instrument-validation`. The three detected God Classes happen to have equal CK `lcom` and course LCOM2 values in this baseline, because their considered declarations/field sets coincide sufficiently here. That is an observation, not a general equivalence.
 

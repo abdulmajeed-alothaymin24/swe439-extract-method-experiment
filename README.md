@@ -1,22 +1,38 @@
-# SWE 439 experimental Java baselines
+# SWE 439 — Extract Method Refactoring Experiment
 
-Three complete, independent Java 21/Maven teaching applications, frozen before any experimental Extract Method refactoring. **AI-generated with instructor permission as reported by the student.** Validation completed 15 November 2026; immediate target: Milestone 1 on **21 November 2026** (deadline supplied in the request).
+Three independent, **AI-generated Java 21 teaching applications** prepared as the *original, pre-refactoring baselines* for SWE 439 Software Quality Engineering at KFUPM. The experiment examines how applying **Extract Method** to **God Class** and **Code Clone** code smells affects **coupling (CBO), cohesion (LCOM2), and lines of code (LOC)**. It does **not** assume that refactoring improves these metrics.
 
-## Verified comparison
+**Academic transparency:** The student has confirmed with Dr. Niazi that AI assistance, generated applications, and automated analysis tools are permitted for this assignment. These are instructor-permitted, purpose-built experimental subjects—not independently evolved third-party open-source projects. See [AI_DISCLOSURE.md](AI_DISCLOSURE.md). The written project guidelines also permit students' own code if the minimum class count is met.
 
-| Project | Regular production classes | Enums | JUnit tests passed | PMD 7.29.0 God Class | Selected CPD clone tokens (minimum 40) | CK saved | Runnable JAR |
-|---|---:|---:|---:|---|---:|---|---|
-| Library Management System | 26 | 0 | 11/11 | `LibraryDesk` | 131 | Yes | Yes |
-| Clinic Appointment System | 27 | 2 | 13/13 | `ClinicOperations` | 104 | Yes | Yes |
-| Event Ticketing System | 27 | 2 | 15/15 | `TicketOffice` | 174 | Yes | Yes |
+**Status:** Original baselines frozen; **no Extract Method refactorings have been applied**. Milestone 1 is due **21 November 2026**. Formal research design and the submission spreadsheet are separate deliverables; the validated applications do not by themselves constitute a complete Milestone 1 submission.
 
-Every application has zero production interfaces, records, anonymous or nested classes and one separate JUnit test class. All **39** executed tests passed with zero failures/errors/skips. Every production class file targets Java 21 (major version 65). Detection used default GodClass thresholds and unmodified CPD token settings; all original findings are retained.
+## Experimental subjects and validation
 
-## Start on your Windows machine
+| Application | Regular production classes | Additional enums | JUnit tests | PMD God Class | Selected CPD clone (min. 40 tokens) |
+|---|---:|---:|---:|---|---:|
+| [Library Management System](library-management/README.md) | 26 | 0 | **11/11 passed** | `LibraryDesk` | 131 tokens |
+| [Clinic Appointment System](clinic-appointments/README.md) | 27 | 2 | **13/13 passed** | `ClinicOperations` | 104 tokens |
+| [Event Ticketing System](event-ticketing/README.md) | 27 | 2 | **15/15 passed** | `TicketOffice` | 174 tokens |
 
-Extract the package into its own directory under `C:\Users\Abdul\SWE439`. Open the resulting `SWE439_Experimental_Baselines` folder in VS Code. Each child project contains its own `pom.xml` and can be imported and built separately; there is no shared application module or external datastore.
+All three applications are separate Maven projects with executable JARs and no required database, external service, or hardware. The original Linux validation on **15 November 2026** compiled and executed each project and demo, ran all 39 JUnit tests successfully, and recorded PMD/CPD and metric reports. The student subsequently ran `clean test` independently on **Windows with Java 21 and Maven 3.9.16**, obtaining **39 passed, zero failures/errors/skips**, across the three projects. Those Windows terminal results were confirmed in the project discussion; **the bundled validation logs are from the original Linux runs**, not fabricated Windows log files.
 
-From CMD in the extracted package root, run the verified demos immediately:
+Class counts exclude tests, interfaces, enums, records, and anonymous/nested classes. The project-specific screening reports contain the original PMD findings and exact CPD source locations. Detector warnings are candidates for manual interpretation, not proof that a design problem is eliminated by Extract Method.
+
+## Quick start — Windows (CMD)
+
+Install **JDK 21** and **Apache Maven 3.9.x**. Clone or download this repository and open its root folder in VS Code. The commands below run from the **repository root** and do not depend on a particular Windows username:
+
+```cmd
+java -version
+mvn -version
+mvn -f library-management\pom.xml clean test
+mvn -f clinic-appointments\pom.xml clean test
+mvn -f event-ticketing\pom.xml clean test
+```
+
+If `mvn` is not on your PATH, use your Maven installation's `bin\mvn.cmd` with `-f`, for example `"C:\path\to\apache-maven\bin\mvn.cmd" -f library-management\pom.xml clean test`. First-time builds may download Maven/JUnit dependencies.
+
+Run the original demos (no build required for the included JARs):
 
 ```cmd
 java -jar library-management\dist\library-management-1.0.0-baseline.jar
@@ -24,50 +40,44 @@ java -jar clinic-appointments\dist\clinic-appointments-1.0.0-baseline.jar
 java -jar event-ticketing\dist\event-ticketing-1.0.0-baseline.jar
 ```
 
-Build and test a project:
+Each application also has its own [architecture and build documentation](library-management/ARCHITECTURE.md) and separate `pom.xml` file. These are functioning, deterministic, in-memory teaching applications—not production-ready systems.
 
-```cmd
-cd library-management
-mvn clean verify
-java -jar target\library-management-1.0.0-baseline.jar
-```
+## Reproduce the frozen baseline and measurements
 
-Repeat from the other project directories. A full JDK 21 and Maven are required to build; first-time builds download the pinned JUnit/build-plugin dependencies. The supplied demos need only Java 21, with no network connection. These are executable in-memory command-line applications plus public Java business APIs, not GUI mockups.
-
-## Verify and reproduce the analysis
-
-From CMD in the package root:
+From Windows CMD in the repository root:
 
 ```cmd
 powershell -NoProfile -ExecutionPolicy Bypass -File tools\Verify-Baseline.ps1
 powershell -NoProfile -ExecutionPolicy Bypass -File tools\Validate.ps1 -PmdHome "C:\path\to\pmd-bin-7.29.0"
 ```
 
-Replace only the example PMD directory with your actual installation. Use the distribution directory containing `bin\pmd.bat`, not the `bin` folder itself. The validator builds/tests/runs all projects, invokes PMD/CPD, collects CK and course metrics, checks findings/class counts and writes **new** results under `rechecks\<timestamp>`. Original `baseline/` results are preserved. It uses the bundled pinned CK JAR; optionally pass `-CkJar "C:\path\to\your-ck.jar"` and compare its hash/version before interpreting results. A different `0.7.1-SNAPSHOT` may implement different measurements.
+The first command verifies production-source, test-source, and Maven POM checksums against each project's `baseline/source-sha256.csv`. The second runs a new build and measurement analysis using **PMD/CPD 7.29.0**, the bundled pinned **CK** JAR, and the custom **`tools/Measure.java`** course-aligned instrument. It writes new output to `rechecks/` rather than replacing the frozen `baseline/` evidence. Supply the PMD installation directory containing `bin\pmd.bat`; `-CkJar` can optionally override the bundled CK JAR, though versions must then be compared. Windows scripts are supplied for local reproduction; the frozen analysis reports document the Linux run.
 
-The scripts are supplied for Windows reproduction and were reviewed but not run on Windows here. Actual validation was executed on Linux using Temurin 21.0.9+10, Maven 3.9.9, PMD/CPD 7.29.0 and the pinned CK revision. Exact executed arguments, statuses and tool output are preserved. Full tool versions and checksums are under `tools/`.
+**Metric choices are deliberate:** We use **course-style CBO** (incoming ∪ outgoing dependencies among production project types), **LCOM2** (`max(P − Q, 0)` with the slide's all-empty-set exception), and **CK LOC**, keeping the same operational definitions before and after each treatment. CK's `cbo`, `lcom`, and `lcom*` columns are retained as *separate* tool measures, not silently substituted for the selected course measures. Full counting rules, exclusions, P/Q matrices, and provenance appear in [METRIC_DEFINITIONS.md](METRIC_DEFINITIONS.md).
 
-## What to read
+### Baseline measurements — selected God Classes
 
-- [EXPERIMENT_READINESS.md](EXPERIMENT_READINESS.md): requirements matrix, milestone assessment, treatment boundaries and threats to validity.
-- [METRIC_DEFINITIONS.md](METRIC_DEFINITIONS.md): actual CK definitions versus course conventions, including the all-empty LCOM2 exception.
-- [COURSE_ALIGNMENT.md](COURSE_ALIGNMENT.md): all eight attached decks inspected, relevant slide references and the generated-subject substitution.
-- Each project's `README.md`, `ARCHITECTURE.md`, `SCREENING_REPORT.md`, `src/`, `dist/` and immutable `baseline/`.
-- `tools/Measure.java`: auditable JDK-AST class counter and course-style metric instrument, plus its executed validation fixture.
-- `tools/vendor/`: the exact CK tool/sources JARs, optional formatter, upstream notices and provenance. These are not application runtime dependencies.
+| Class | Course CBO | P (unrelated method pairs) | Q (related pairs) | Course LCOM2 | CK LOC |
+|---|---:|---:|---:|---:|---:|
+| `LibraryDesk` | 23 | 297 | 138 | 159 | 202 |
+| `ClinicOperations` | 27 | 534 | 132 | 402 | 227 |
+| `TicketOffice` | 28 | 398 | 197 | 201 | 254 |
 
-## Baseline metric snapshot for the detected classes
+These are **class-level snapshots**, not whole-application metric totals. Original per-class results are available under each project's `baseline/baseline-metrics.csv` and `baseline/reports/course/`. The difference between a class-level result and a system-wide result must be kept explicit in the report.
 
-| Project/class | CK cbo | CK lcom | CK lcom* | CK LOC | Course LCOM2 | Course-style CBO union |
-|---|---:|---:|---:|---:|---:|---:|
-| Library Management System / `LibraryDesk` | 22 | 159 | 0.8041667 | 202 | 159 | 23 |
-| Clinic Appointment System / `ClinicOperations` | 26 | 402 | 0.8498498 | 227 | 402 | 27 |
-| Event Ticketing System / `TicketOffice` | 26 | 201 | 0.8 | 254 | 201 | 28 |
+## Repository guide
 
-The course-style CBO universe here is production declared types including enums, excluding JDK, test and tool types. It follows the course's symmetric union principle but uses an explicitly bounded operational scope. It is not CK `cbo`, nor automatically CK `cboModified`. CK `lcom*` is not course LCOM2. Read the definitions before using numbers in a milestone report.
+- [EXPERIMENT_READINESS.md](EXPERIMENT_READINESS.md) — subjects, proposed independent treatments, threats to validity, and technical readiness.
+- [METRIC_DEFINITIONS.md](METRIC_DEFINITIONS.md) — exact CBO, LCOM2, LOC, CK, and PMD conventions; method–attribute matrix definitions.
+- [COURSE_ALIGNMENT.md](COURSE_ALIGNMENT.md) — alignment with the supplied SWE 439 presentations (including the **58-slide** OO metrics deck) and written project guidelines.
+- [AI_DISCLOSURE.md](AI_DISCLOSURE.md) — generation, instructor-permission account, and measurement-tool disclosure.
+- `library-management/`, `clinic-appointments/`, `event-ticketing/` — source, tests, runnable JAR, project README, `SCREENING_REPORT.md`, and frozen `baseline/` analysis evidence.
+- `tools/Measure.java` — custom, AI-assisted measurement program computing P, Q, LCOM2, and course-style CBO; `tools/instrument-validation/` contains verification fixtures.
+- `tools/vendor/` — pinned CK artifacts and retained upstream notices; vendor licenses are distinct from any license for this repository.
+- `PACKAGE_SHA256.csv` — checksums of packaged files (other than the manifest itself); each project's `baseline/source-sha256.csv` separately protects the experimental source and POM.
 
-## Preserve the experiment
+## GitHub and future refactoring workflow
 
-Keep this extracted original directory intact. Make separate working copies for future God-Class-target and clone-target treatments; do not modify the original. Hash verification detects changes to production source, tests or POM. Git users can initialize and tag the unmodified source locally, while retaining this archive as the preserved copy. Rebuilt JAR bytes may differ because of ZIP timestamps; source hashes, behavior and defined metrics are the primary reproducibility checks.
+This repository is intended to let the course team and grader examine the original applications and reproduce their measurements. After the initial source commit, create a **`baseline-v1` Git tag** to mark the untouched version. For Milestone 2, branch or copy from that tag **separately** for each God Class and Code Clone Extract Method treatment; do not combine two refactorings and attribute their effects independently. Preserve the old reports and compare measurements using the same tools and rules. The GitHub repository URL can be supplied in the Milestone 1 report after publication.
 
-Do not assume favorable results. Extract Method can leave coupling/cohesion unchanged, increase LOC/method counts or leave a God Class warning in place. Those are valid experimental outcomes. No refactored version, expected improvement percentage or invented before/after result is included.
+Extract Method may increase LOC, leave CBO unchanged, alter LCOM2 in either direction, or leave a God Class warning in place. All results—including no improvement—must be reported without selectively adjusting the original programs. The applications were intentionally screened for detectable smells, and their shared AI-generated origins limit generalization to naturally evolved industrial software.

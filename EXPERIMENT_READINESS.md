@@ -2,7 +2,7 @@
 
 **All three applications are technically ready as Milestone 1 baselines and as inputs to a future Milestone 2 Extract Method experiment.** None contains the proposed experimental refactorings. Tests, original detector reports, class metrics, executable JARs, source hashes and Windows reproduction instructions are included.
 
-The immediate deadline is **21 November 2026**, as supplied by the student. This assessment does not certify unprovided administrative rubric items. The attached course slides refer to existing open-source projects; use of these generated subjects relies on the instructor permission explicitly reported in the request and must remain disclosed in the submission.
+The written project guidelines set Milestone 1 for **21 November 2026**, permit students to use their own code when it meets the minimum class size, and require a separate Part 1 research-design submission and `Team#-P1.xlsx` baseline measurements file. The student reports direct confirmation that LLMs and automated tools are allowed. Generated-subject origin and tool use must still be disclosed; these technical baselines do **not** replace the formal submission.
 
 ## Requirement-by-requirement comparison
 
