@@ -1,0 +1,5 @@
+file,class,method,variable,usage
+/workspace/scratch/f00e875bb865/SWE439_Experimental_Baselines/tools/instrument-fixture/Mixed.java,fixture.Mixed,second/0,x,1
+/workspace/scratch/f00e875bb865/SWE439_Experimental_Baselines/tools/instrument-fixture/Mixed.java,fixture.Mixed,third/0,y,1
+/workspace/scratch/f00e875bb865/SWE439_Experimental_Baselines/tools/instrument-fixture/Mixed.java,fixture.Mixed,Mixed/0,x,1
+/workspace/scratch/f00e875bb865/SWE439_Experimental_Baselines/tools/instrument-fixture/Mixed.java,fixture.Mixed,first/0,x,1

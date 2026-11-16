@@ -1,0 +1,106 @@
+{
+  "project": "clinic-appointments",
+  "validated_at_utc": "2026-11-15T19:09:06.313863+00:00",
+  "production_type_counts": {
+    "CLASS": 27,
+    "ENUM": 2
+  },
+  "test_regular_classes": 1,
+  "tests_executed": 13,
+  "test_failures": 0,
+  "test_errors": 0,
+  "tests_skipped": 0,
+  "godclass_findings": 1,
+  "cpd_groups": 1,
+  "ck_rows": 29,
+  "bytecode_major_versions": [
+    65
+  ],
+  "steps": [
+    {
+      "step": "maven-clean-verify",
+      "argv": [
+        "/workspace/scratch/f00e875bb865/.tools/apache-maven-3.9.9/bin/mvn",
+        "-B",
+        "-o",
+        "clean",
+        "verify"
+      ],
+      "exit_code": 0
+    },
+    {
+      "step": "demo",
+      "argv": [
+        "/workspace/scratch/f00e875bb865/.tools/jdk-21.0.9+10/bin/java",
+        "-jar",
+        "/workspace/scratch/f00e875bb865/SWE439_Experimental_Baselines/clinic-appointments/target/clinic-appointments-1.0.0-baseline.jar"
+      ],
+      "exit_code": 0
+    },
+    {
+      "step": "pmd",
+      "argv": [
+        "/workspace/scratch/f00e875bb865/.tools/pmd-bin-7.29.0/bin/pmd",
+        "check",
+        "-d",
+        "src/main/java",
+        "--aux-classpath",
+        "target/classes",
+        "--use-version",
+        "java-21",
+        "-R",
+        "category/java/design.xml/GodClass",
+        "-f",
+        "xml",
+        "-r",
+        "/workspace/scratch/f00e875bb865/SWE439_Experimental_Baselines/clinic-appointments/baseline/reports/pmd-godclass.xml",
+        "--no-cache",
+        "--no-fail-on-violation"
+      ],
+      "exit_code": 0
+    },
+    {
+      "step": "cpd",
+      "argv": [
+        "/workspace/scratch/f00e875bb865/.tools/pmd-bin-7.29.0/bin/pmd",
+        "cpd",
+        "-d",
+        "src/main/java",
+        "--minimum-tokens",
+        "40",
+        "--language",
+        "java",
+        "--format",
+        "xml",
+        "--report-file",
+        "/workspace/scratch/f00e875bb865/SWE439_Experimental_Baselines/clinic-appointments/baseline/reports/cpd-40.xml",
+        "--no-fail-on-violation"
+      ],
+      "exit_code": 0
+    },
+    {
+      "step": "ck",
+      "argv": [
+        "/workspace/scratch/f00e875bb865/.tools/jdk-21.0.9+10/bin/java",
+        "-jar",
+        "/workspace/scratch/f00e875bb865/.tools/ck-source/target/ck-0.7.1-SNAPSHOT-jar-with-dependencies.jar",
+        "src/main/java",
+        "false",
+        "0",
+        "true",
+        "/workspace/scratch/f00e875bb865/SWE439_Experimental_Baselines/clinic-appointments/baseline/reports/ck"
+      ],
+      "exit_code": 0
+    },
+    {
+      "step": "course-measure",
+      "argv": [
+        "/workspace/scratch/f00e875bb865/.tools/jdk-21.0.9+10/bin/java",
+        "/workspace/scratch/f00e875bb865/SWE439_Experimental_Baselines/tools/Measure.java",
+        "src/main/java",
+        "/workspace/scratch/f00e875bb865/SWE439_Experimental_Baselines/clinic-appointments/baseline/reports/course"
+      ],
+      "exit_code": 0
+    }
+  ]
+}

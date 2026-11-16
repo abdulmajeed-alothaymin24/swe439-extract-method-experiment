@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?><pmd-cpd pmdVersion="7.29.0" timestamp="2026-11-15T22:09:13.570590591+03:00" version="1.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="https://pmd-code.org/schema/cpd-report https://pmd.github.io/schema/cpd-report_1_0_0.xsd" xmlns="https://pmd-code.org/schema/cpd-report">
+    <file path="/workspace/scratch/f00e875bb865/SWE439_Experimental_Baselines/event-ticketing/src/main/java/swe439/events/AdmissionScanner.java" totalNumberOfTokens="122"/>
+    <file path="/workspace/scratch/f00e875bb865/SWE439_Experimental_Baselines/event-ticketing/src/main/java/swe439/events/Attendee.java" totalNumberOfTokens="218"/>
+    <file path="/workspace/scratch/f00e875bb865/SWE439_Experimental_Baselines/event-ticketing/src/main/java/swe439/events/AttendeeRegistry.java" totalNumberOfTokens="107"/>
+    <file path="/workspace/scratch/f00e875bb865/SWE439_Experimental_Baselines/event-ticketing/src/main/java/swe439/events/Basket.java" totalNumberOfTokens="179"/>
+    <file path="/workspace/scratch/f00e875bb865/SWE439_Experimental_Baselines/event-ticketing/src/main/java/swe439/events/CapacityPool.java" totalNumberOfTokens="191"/>
+    <file path="/workspace/scratch/f00e875bb865/SWE439_Experimental_Baselines/event-ticketing/src/main/java/swe439/events/Event.java" totalNumberOfTokens="139"/>
+    <file path="/workspace/scratch/f00e875bb865/SWE439_Experimental_Baselines/event-ticketing/src/main/java/swe439/events/EventCatalog.java" totalNumberOfTokens="546"/>
+    <file path="/workspace/scratch/f00e875bb865/SWE439_Experimental_Baselines/event-ticketing/src/main/java/swe439/events/EventDemo.java" totalNumberOfTokens="393"/>
+    <file path="/workspace/scratch/f00e875bb865/SWE439_Experimental_Baselines/event-ticketing/src/main/java/swe439/events/InventoryLedger.java" totalNumberOfTokens="452"/>
+    <file path="/workspace/scratch/f00e875bb865/SWE439_Experimental_Baselines/event-ticketing/src/main/java/swe439/events/Order.java" totalNumberOfTokens="192"/>
+    <file path="/workspace/scratch/f00e875bb865/SWE439_Experimental_Baselines/event-ticketing/src/main/java/swe439/events/OrderLine.java" totalNumberOfTokens="118"/>
+    <file path="/workspace/scratch/f00e875bb865/SWE439_Experimental_Baselines/event-ticketing/src/main/java/swe439/events/PaymentRecord.java" totalNumberOfTokens="125"/>
+    <file path="/workspace/scratch/f00e875bb865/SWE439_Experimental_Baselines/event-ticketing/src/main/java/swe439/events/Performance.java" totalNumberOfTokens="151"/>
+    <file path="/workspace/scratch/f00e875bb865/SWE439_Experimental_Baselines/event-ticketing/src/main/java/swe439/events/PriceBand.java" totalNumberOfTokens="133"/>
+    <file path="/workspace/scratch/f00e875bb865/SWE439_Experimental_Baselines/event-ticketing/src/main/java/swe439/events/PricingBreakdown.java" totalNumberOfTokens="143"/>
+    <file path="/workspace/scratch/f00e875bb865/SWE439_Experimental_Baselines/event-ticketing/src/main/java/swe439/events/PromoCode.java" totalNumberOfTokens="154"/>
+    <file path="/workspace/scratch/f00e875bb865/SWE439_Experimental_Baselines/event-ticketing/src/main/java/swe439/events/Refund.java" totalNumberOfTokens="127"/>
+    <file path="/workspace/scratch/f00e875bb865/SWE439_Experimental_Baselines/event-ticketing/src/main/java/swe439/events/RefundPolicy.java" totalNumberOfTokens="160"/>
+    <file path="/workspace/scratch/f00e875bb865/SWE439_Experimental_Baselines/event-ticketing/src/main/java/swe439/events/Reservation.java" totalNumberOfTokens="200"/>
+    <file path="/workspace/scratch/f00e875bb865/SWE439_Experimental_Baselines/event-ticketing/src/main/java/swe439/events/ReservationItem.java" totalNumberOfTokens="79"/>
+    <file path="/workspace/scratch/f00e875bb865/SWE439_Experimental_Baselines/event-ticketing/src/main/java/swe439/events/ReservationStatus.java" totalNumberOfTokens="12"/>
+    <file path="/workspace/scratch/f00e875bb865/SWE439_Experimental_Baselines/event-ticketing/src/main/java/swe439/events/SalesJournal.java" totalNumberOfTokens="510"/>
+    <file path="/workspace/scratch/f00e875bb865/SWE439_Experimental_Baselines/event-ticketing/src/main/java/swe439/events/SalesReport.java" totalNumberOfTokens="111"/>
+    <file path="/workspace/scratch/f00e875bb865/SWE439_Experimental_Baselines/event-ticketing/src/main/java/swe439/events/Section.java" totalNumberOfTokens="105"/>
+    <file path="/workspace/scratch/f00e875bb865/SWE439_Experimental_Baselines/event-ticketing/src/main/java/swe439/events/Ticket.java" totalNumberOfTokens="244"/>
+    <file path="/workspace/scratch/f00e875bb865/SWE439_Experimental_Baselines/event-ticketing/src/main/java/swe439/events/TicketOffice.java" totalNumberOfTokens="2815"/>
+    <file path="/workspace/scratch/f00e875bb865/SWE439_Experimental_Baselines/event-ticketing/src/main/java/swe439/events/TicketStatus.java" totalNumberOfTokens="10"/>
+    <file path="/workspace/scratch/f00e875bb865/SWE439_Experimental_Baselines/event-ticketing/src/main/java/swe439/events/TicketType.java" totalNumberOfTokens="156"/>
+    <file path="/workspace/scratch/f00e875bb865/SWE439_Experimental_Baselines/event-ticketing/src/main/java/swe439/events/Venue.java" totalNumberOfTokens="118"/>
+    <duplication lines="20" tokens="174">
+        <file begintoken="6335" column="64" endcolumn="6" endline="213" endtoken="6508" line="194" path="/workspace/scratch/f00e875bb865/SWE439_Experimental_Baselines/event-ticketing/src/main/java/swe439/events/TicketOffice.java"/>
+        <file begintoken="6678" column="56" endcolumn="6" endline="255" endtoken="6851" line="236" path="/workspace/scratch/f00e875bb865/SWE439_Experimental_Baselines/event-ticketing/src/main/java/swe439/events/TicketOffice.java"/>
+        <codefragment><![CDATA[      throw new IllegalStateException("Performance not on sale");
+    long subtotal = 0;
+    long fees = 0;
+    for (ReservationItem item : items) {
+      PriceBand band = catalog.price(performanceId, item.getTypeId());
+      if (!band.isOpenAt(now)) throw new IllegalStateException("Price band closed");
+      subtotal =
+          Math.addExact(subtotal, Math.multiplyExact(band.getUnitCents(), item.getQuantity()));
+      fees = Math.addExact(fees, Math.multiplyExact(band.getBookingFeeCents(), item.getQuantity()));
+    }
+    long discount = 0;
+    if (promoCode != null && !promoCode.isBlank()) {
+      PromoCode promo = promotions.get(promoCode);
+      if (promo == null || !promo.isValidAt(now))
+        throw new IllegalArgumentException("Invalid promotion");
+      discount =
+          Math.min(
+              Math.multiplyExact(subtotal, promo.getDiscountBasisPoints()) / 10000,
+              promo.getMaximumDiscountCents());
+    }
+]]></codefragment>
+    </duplication>
+</pmd-cpd>

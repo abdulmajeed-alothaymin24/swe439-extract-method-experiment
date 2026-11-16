@@ -1,0 +1,46 @@
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] ---------------------< edu.swe439:event-ticketing >---------------------
+[INFO] Building event-ticketing 1.0.0-baseline
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- clean:3.2.0:clean (default-clean) @ event-ticketing ---
+[INFO] Deleting /workspace/scratch/f00e875bb865/SWE439_Experimental_Baselines/event-ticketing/target
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ event-ticketing ---
+[INFO] skip non existing resourceDirectory /workspace/scratch/f00e875bb865/SWE439_Experimental_Baselines/event-ticketing/src/main/resources
+[INFO] 
+[INFO] --- compiler:3.13.0:compile (default-compile) @ event-ticketing ---
+[INFO] Recompiling the module because of changed source code.
+[INFO] Compiling 29 source files with javac [debug release 21] to target/classes
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ event-ticketing ---
+[INFO] skip non existing resourceDirectory /workspace/scratch/f00e875bb865/SWE439_Experimental_Baselines/event-ticketing/src/test/resources
+[INFO] 
+[INFO] --- compiler:3.13.0:testCompile (default-testCompile) @ event-ticketing ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 1 source file with javac [debug release 21] to target/test-classes
+[INFO] 
+[INFO] --- surefire:3.5.2:test (default-test) @ event-ticketing ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running swe439.events.TicketOfficeTest
+[INFO] Tests run: 15, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.180 s -- in swe439.events.TicketOfficeTest
+[INFO] 
+[INFO] Results:
+[INFO] 
+[INFO] Tests run: 15, Failures: 0, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] 
+[INFO] --- jar:3.4.2:jar (default-jar) @ event-ticketing ---
+[INFO] Building jar: /workspace/scratch/f00e875bb865/SWE439_Experimental_Baselines/event-ticketing/target/event-ticketing-1.0.0-baseline.jar
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  3.301 s
+[INFO] Finished at: 2026-11-15T22:09:10+03:00
+[INFO] ------------------------------------------------------------------------

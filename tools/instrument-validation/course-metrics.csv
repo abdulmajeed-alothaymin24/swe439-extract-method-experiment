@@ -1,0 +1,4 @@
+"class","instance_methods","P_unrelated","Q_related","course_LCOM2","course_CBO_production_union","outgoing","incoming","all_field_sets_empty"
+"fixture.Empty","2","0","0","0","0","","","true"
+"fixture.Mixed","3","2","1","1","1","","fixture.Neighbor","false"
+"fixture.Neighbor","1","0","0","0","1","fixture.Mixed","","true"

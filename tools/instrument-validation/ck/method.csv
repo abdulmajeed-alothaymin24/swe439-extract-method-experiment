@@ -1,0 +1,9 @@
+file,class,method,constructor,line,cbo,cboModified,fanin,fanout,wmc,rfc,loc,returnsQty,variablesQty,parametersQty,methodsInvokedQty,methodsInvokedLocalQty,methodsInvokedIndirectLocalQty,loopQty,comparisonsQty,tryCatchQty,parenthesizedExpsQty,stringLiteralsQty,numbersQty,assignmentsQty,mathOperationsQty,maxNestedBlocksQty,anonymousClassesQty,innerClassesQty,lambdasQty,uniqueWordsQty,modifiers,logStatementsQty,hasJavaDoc
+/workspace/scratch/f00e875bb865/SWE439_Experimental_Baselines/tools/instrument-fixture/Empty.java,fixture.Empty,second/0,false,4,0,0,0,0,1,1,3,0,0,0,1,0,0,0,0,0,0,1,0,0,0,0,0,0,0,1,1,0,false
+/workspace/scratch/f00e875bb865/SWE439_Experimental_Baselines/tools/instrument-fixture/Empty.java,fixture.Empty,first/0,false,3,0,0,0,0,1,1,3,0,0,0,1,0,0,0,0,0,0,1,0,0,0,0,0,0,0,1,1,0,false
+/workspace/scratch/f00e875bb865/SWE439_Experimental_Baselines/tools/instrument-fixture/Mixed.java,fixture.Mixed,second/0,false,7,0,0,0,0,1,0,3,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2,1,0,false
+/workspace/scratch/f00e875bb865/SWE439_Experimental_Baselines/tools/instrument-fixture/Mixed.java,fixture.Mixed,third/0,false,8,0,0,0,0,1,0,3,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2,1,0,false
+/workspace/scratch/f00e875bb865/SWE439_Experimental_Baselines/tools/instrument-fixture/Mixed.java,fixture.Mixed,Mixed/0,true,5,0,0,0,0,1,0,3,0,0,0,0,0,0,0,0,0,0,0,1,1,0,0,0,0,0,2,1,0,false
+/workspace/scratch/f00e875bb865/SWE439_Experimental_Baselines/tools/instrument-fixture/Mixed.java,fixture.Mixed,staticMethod/0,false,9,0,0,0,0,1,1,3,0,0,0,1,0,0,0,0,0,0,1,0,0,0,0,0,0,0,5,9,0,false
+/workspace/scratch/f00e875bb865/SWE439_Experimental_Baselines/tools/instrument-fixture/Mixed.java,fixture.Mixed,first/0,false,6,0,1,1,0,1,0,3,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2,1,0,false
+/workspace/scratch/f00e875bb865/SWE439_Experimental_Baselines/tools/instrument-fixture/Neighbor.java,fixture.Neighbor,use/1[fixture.Mixed],false,3,1,1,0,1,1,1,3,0,0,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,3,1,0,false

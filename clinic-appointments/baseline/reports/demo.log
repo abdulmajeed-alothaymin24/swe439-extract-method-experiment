@@ -1,0 +1,5 @@
+[khalid@example.test: appointment A1 at 2026-11-16T09:00]
+Total=20000, insurer=12000, patient=8000 cents
+Invoice I1 for P1: Total=20000, insurer=12000, patient=8000 cents
+I1: received 8000 cents on 2026-11-16
+Net collections=8000, insurer receivables=12000

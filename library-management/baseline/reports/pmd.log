@@ -1,0 +1,33 @@
+Processing files   0% [                ]  0/26 (0:00:00) Violations:0, Errors:0
+[WARN] Adding current platform /workspace/scratch/f00e875bb865/.tools/jdk-21.0.9+10/lib/jrt-fs.jar to auxClasspath, which could be the wrong java version. Please add the correct jrt-fs.jar explicitly to the auxClasspath. See https://docs.pmd-code.org/latest/pmd_languages_java.html#providing-the-auxiliary-classpath Set env var PMD_JAVA_DISABLE_AUX_CLASSPATH_WARNINGS=true to disable this warning.
+Processing files   3% [                ]  1/26 (0:00:00) Violations:0, Errors:0
+Processing files  11% [=               ]  3/26 (0:00:00) Violations:0, Errors:0
+Processing files  11% [=               ]  3/26 (0:00:00) Violations:0, Errors:0
+Processing files  15% [====            ]  5/26 (0:00:00) Violations:0, Errors:0
+Processing files  23% [====            ]  7/26 (0:00:00) Violations:0, Errors:0
+Processing files  26% [====            ]  7/26 (0:00:00) Violations:0, Errors:0
+Processing files  26% [====            ]  7/26 (0:00:00) Violations:0, Errors:0
+Processing files  30% [====            ]  8/26 (0:00:00) Violations:0, Errors:0
+Processing files  34% [=====           ]  9/26 (0:00:00) Violations:0, Errors:0
+Processing files  38% [======          ] 10/26 (0:00:00) Violations:0, Errors:0
+Processing files  42% [=======         ] 11/26 (0:00:00) Violations:0, Errors:0
+Processing files  46% [=======         ] 12/26 (0:00:00) Violations:0, Errors:0
+Processing files  50% [========        ] 13/26 (0:00:00) Violations:0, Errors:0
+Processing files  53% [========        ] 14/26 (0:00:00) Violations:0, Errors:0
+Processing files  57% [=========       ] 15/26 (0:00:00) Violations:0, Errors:0
+Processing files  61% [=========       ] 16/26 (0:00:00) Violations:0, Errors:0
+Processing files  65% [==========      ] 17/26 (0:00:00) Violations:0, Errors:0
+Processing files  69% [===========     ] 18/26 (0:00:00) Violations:0, Errors:0
+Processing files  73% [===========     ] 19/26 (0:00:00) Violations:0, Errors:0
+Processing files  76% [============    ] 20/26 (0:00:00) Violations:0, Errors:0
+Processing files  80% [============    ] 21/26 (0:00:00) Violations:0, Errors:0
+Processing files  84% [=============   ] 22/26 (0:00:00) Violations:0, Errors:0
+Processing files  88% [==============  ] 23/26 (0:00:00) Violations:0, Errors:0
+Processing files  92% [==============  ] 24/26 (0:00:00) Violations:0, Errors:0
+Processing files  96% [=============== ] 25/26 (0:00:00) Violations:0, Errors:0
+Processing files 100% [================] 26/26 (0:00:00) Violations:1, Errors:0
+Processing files 100% [================] 26/26 (0:00:00) Violations:1, Errors:0
+Processing files 100% [================] 26/26 (0:00:00) Violations:1, Errors:0
+Processing files 100% [================] 26/26 (0:00:00) Violations:1, Errors:0
+Processing files 100% [================] 26/26 (0:00:00) Violations:1, Errors:0
+[INFO] Found 1 violation.

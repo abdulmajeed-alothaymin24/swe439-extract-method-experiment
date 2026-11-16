@@ -1,0 +1,7 @@
+"class","method","direct_instance_fields"
+"fixture.Empty","first()",""
+"fixture.Empty","second()",""
+"fixture.Mixed","first()","x"
+"fixture.Mixed","second()","x"
+"fixture.Mixed","third()","y"
+"fixture.Neighbor","use(Mixed)",""

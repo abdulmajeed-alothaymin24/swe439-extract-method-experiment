@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?><pmd-cpd pmdVersion="7.29.0" timestamp="2026-11-15T22:08:52.858430884+03:00" version="1.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="https://pmd-code.org/schema/cpd-report https://pmd.github.io/schema/cpd-report_1_0_0.xsd" xmlns="https://pmd-code.org/schema/cpd-report">
+    <file path="/workspace/scratch/f00e875bb865/SWE439_Experimental_Baselines/library-management/src/main/java/swe439/library/AcquisitionRequest.java" totalNumberOfTokens="154"/>
+    <file path="/workspace/scratch/f00e875bb865/SWE439_Experimental_Baselines/library-management/src/main/java/swe439/library/Author.java" totalNumberOfTokens="87"/>
+    <file path="/workspace/scratch/f00e875bb865/SWE439_Experimental_Baselines/library-management/src/main/java/swe439/library/Book.java" totalNumberOfTokens="196"/>
+    <file path="/workspace/scratch/f00e875bb865/SWE439_Experimental_Baselines/library-management/src/main/java/swe439/library/BookCopy.java" totalNumberOfTokens="220"/>
+    <file path="/workspace/scratch/f00e875bb865/SWE439_Experimental_Baselines/library-management/src/main/java/swe439/library/ContactDetails.java" totalNumberOfTokens="99"/>
+    <file path="/workspace/scratch/f00e875bb865/SWE439_Experimental_Baselines/library-management/src/main/java/swe439/library/Fine.java" totalNumberOfTokens="86"/>
+    <file path="/workspace/scratch/f00e875bb865/SWE439_Experimental_Baselines/library-management/src/main/java/swe439/library/FineLedger.java" totalNumberOfTokens="230"/>
+    <file path="/workspace/scratch/f00e875bb865/SWE439_Experimental_Baselines/library-management/src/main/java/swe439/library/Inventory.java" totalNumberOfTokens="237"/>
+    <file path="/workspace/scratch/f00e875bb865/SWE439_Experimental_Baselines/library-management/src/main/java/swe439/library/LibraryDemo.java" totalNumberOfTokens="375"/>
+    <file path="/workspace/scratch/f00e875bb865/SWE439_Experimental_Baselines/library-management/src/main/java/swe439/library/LibraryDesk.java" totalNumberOfTokens="1923"/>
+    <file path="/workspace/scratch/f00e875bb865/SWE439_Experimental_Baselines/library-management/src/main/java/swe439/library/LibraryReport.java" totalNumberOfTokens="127"/>
+    <file path="/workspace/scratch/f00e875bb865/SWE439_Experimental_Baselines/library-management/src/main/java/swe439/library/Loan.java" totalNumberOfTokens="261"/>
+    <file path="/workspace/scratch/f00e875bb865/SWE439_Experimental_Baselines/library-management/src/main/java/swe439/library/LoanReceipt.java" totalNumberOfTokens="86"/>
+    <file path="/workspace/scratch/f00e875bb865/SWE439_Experimental_Baselines/library-management/src/main/java/swe439/library/LoanRegister.java" totalNumberOfTokens="178"/>
+    <file path="/workspace/scratch/f00e875bb865/SWE439_Experimental_Baselines/library-management/src/main/java/swe439/library/Member.java" totalNumberOfTokens="238"/>
+    <file path="/workspace/scratch/f00e875bb865/SWE439_Experimental_Baselines/library-management/src/main/java/swe439/library/MemberRegistry.java" totalNumberOfTokens="107"/>
+    <file path="/workspace/scratch/f00e875bb865/SWE439_Experimental_Baselines/library-management/src/main/java/swe439/library/MembershipPolicy.java" totalNumberOfTokens="144"/>
+    <file path="/workspace/scratch/f00e875bb865/SWE439_Experimental_Baselines/library-management/src/main/java/swe439/library/NotificationOutbox.java" totalNumberOfTokens="108"/>
+    <file path="/workspace/scratch/f00e875bb865/SWE439_Experimental_Baselines/library-management/src/main/java/swe439/library/OverdueNotice.java" totalNumberOfTokens="73"/>
+    <file path="/workspace/scratch/f00e875bb865/SWE439_Experimental_Baselines/library-management/src/main/java/swe439/library/Payment.java" totalNumberOfTokens="99"/>
+    <file path="/workspace/scratch/f00e875bb865/SWE439_Experimental_Baselines/library-management/src/main/java/swe439/library/Publisher.java" totalNumberOfTokens="76"/>
+    <file path="/workspace/scratch/f00e875bb865/SWE439_Experimental_Baselines/library-management/src/main/java/swe439/library/Reservation.java" totalNumberOfTokens="130"/>
+    <file path="/workspace/scratch/f00e875bb865/SWE439_Experimental_Baselines/library-management/src/main/java/swe439/library/ReservationQueue.java" totalNumberOfTokens="232"/>
+    <file path="/workspace/scratch/f00e875bb865/SWE439_Experimental_Baselines/library-management/src/main/java/swe439/library/ShelfLocation.java" totalNumberOfTokens="86"/>
+    <file path="/workspace/scratch/f00e875bb865/SWE439_Experimental_Baselines/library-management/src/main/java/swe439/library/StockAudit.java" totalNumberOfTokens="152"/>
+    <file path="/workspace/scratch/f00e875bb865/SWE439_Experimental_Baselines/library-management/src/main/java/swe439/library/Supplier.java" totalNumberOfTokens="76"/>
+    <duplication lines="12" tokens="131">
+        <file begintoken="2414" column="29" endcolumn="78" endline="111" endtoken="2544" line="100" path="/workspace/scratch/f00e875bb865/SWE439_Experimental_Baselines/library-management/src/main/java/swe439/library/LibraryDesk.java"/>
+        <file begintoken="2551" column="32" endcolumn="78" endline="126" endtoken="2681" line="115" path="/workspace/scratch/f00e875bb865/SWE439_Experimental_Baselines/library-management/src/main/java/swe439/library/LibraryDesk.java"/>
+        <codefragment><![CDATA[  public long previewPenalty(String loanId, LocalDate date) {
+    Loan loan = loans.require(loanId);
+    if (!loan.isOpen() || date.isBefore(loan.getBorrowedOn()))
+      throw new IllegalStateException("Invalid return date or closed loan");
+    MembershipPolicy policy = loan.getPolicy();
+    long lateDays = ChronoUnit.DAYS.between(loan.getDueOn(), date);
+    long chargeableDays = Math.max(0, lateDays - policy.getGraceDays());
+    long amount = Math.multiplyExact(chargeableDays, policy.getDailyFineCents());
+    if (amount > policy.getMaximumFineCents()) {
+      amount = policy.getMaximumFineCents();
+    }
+    if (amount < 0) throw new IllegalStateException("Invalid penalty amount");
+]]></codefragment>
+    </duplication>
+</pmd-cpd>

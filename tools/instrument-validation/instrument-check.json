@@ -1,0 +1,8 @@
+{
+  "passed": true,
+  "checks": [
+    "Mixed: P=2,Q=1,LCOM2=1",
+    "Empty: course LCOM2=0, CK lcom=1",
+    "Mixed and Neighbor: symmetric CBO=1 each"
+  ]
+}

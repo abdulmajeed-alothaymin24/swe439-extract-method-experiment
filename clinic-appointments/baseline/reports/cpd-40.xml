@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?><pmd-cpd pmdVersion="7.29.0" timestamp="2026-11-15T22:09:02.787874195+03:00" version="1.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="https://pmd-code.org/schema/cpd-report https://pmd.github.io/schema/cpd-report_1_0_0.xsd" xmlns="https://pmd-code.org/schema/cpd-report">
+    <file path="/workspace/scratch/f00e875bb865/SWE439_Experimental_Baselines/clinic-appointments/src/main/java/swe439/clinic/Appointment.java" totalNumberOfTokens="306"/>
+    <file path="/workspace/scratch/f00e875bb865/SWE439_Experimental_Baselines/clinic-appointments/src/main/java/swe439/clinic/AppointmentStatus.java" totalNumberOfTokens="14"/>
+    <file path="/workspace/scratch/f00e875bb865/SWE439_Experimental_Baselines/clinic-appointments/src/main/java/swe439/clinic/BillingLedger.java" totalNumberOfTokens="427"/>
+    <file path="/workspace/scratch/f00e875bb865/SWE439_Experimental_Baselines/clinic-appointments/src/main/java/swe439/clinic/ClinicDemo.java" totalNumberOfTokens="392"/>
+    <file path="/workspace/scratch/f00e875bb865/SWE439_Experimental_Baselines/clinic-appointments/src/main/java/swe439/clinic/ClinicOperations.java" totalNumberOfTokens="2448"/>
+    <file path="/workspace/scratch/f00e875bb865/SWE439_Experimental_Baselines/clinic-appointments/src/main/java/swe439/clinic/ClinicalNote.java" totalNumberOfTokens="96"/>
+    <file path="/workspace/scratch/f00e875bb865/SWE439_Experimental_Baselines/clinic-appointments/src/main/java/swe439/clinic/CreditNote.java" totalNumberOfTokens="102"/>
+    <file path="/workspace/scratch/f00e875bb865/SWE439_Experimental_Baselines/clinic-appointments/src/main/java/swe439/clinic/Doctor.java" totalNumberOfTokens="204"/>
+    <file path="/workspace/scratch/f00e875bb865/SWE439_Experimental_Baselines/clinic-appointments/src/main/java/swe439/clinic/DoctorRoster.java" totalNumberOfTokens="107"/>
+    <file path="/workspace/scratch/f00e875bb865/SWE439_Experimental_Baselines/clinic-appointments/src/main/java/swe439/clinic/EmergencyContact.java" totalNumberOfTokens="94"/>
+    <file path="/workspace/scratch/f00e875bb865/SWE439_Experimental_Baselines/clinic-appointments/src/main/java/swe439/clinic/Encounter.java" totalNumberOfTokens="221"/>
+    <file path="/workspace/scratch/f00e875bb865/SWE439_Experimental_Baselines/clinic-appointments/src/main/java/swe439/clinic/InsurancePlan.java" totalNumberOfTokens="117"/>
+    <file path="/workspace/scratch/f00e875bb865/SWE439_Experimental_Baselines/clinic-appointments/src/main/java/swe439/clinic/Invoice.java" totalNumberOfTokens="153"/>
+    <file path="/workspace/scratch/f00e875bb865/SWE439_Experimental_Baselines/clinic-appointments/src/main/java/swe439/clinic/LeavePeriod.java" totalNumberOfTokens="101"/>
+    <file path="/workspace/scratch/f00e875bb865/SWE439_Experimental_Baselines/clinic-appointments/src/main/java/swe439/clinic/MedicalService.java" totalNumberOfTokens="160"/>
+    <file path="/workspace/scratch/f00e875bb865/SWE439_Experimental_Baselines/clinic-appointments/src/main/java/swe439/clinic/Patient.java" totalNumberOfTokens="294"/>
+    <file path="/workspace/scratch/f00e875bb865/SWE439_Experimental_Baselines/clinic-appointments/src/main/java/swe439/clinic/PatientDirectory.java" totalNumberOfTokens="107"/>
+    <file path="/workspace/scratch/f00e875bb865/SWE439_Experimental_Baselines/clinic-appointments/src/main/java/swe439/clinic/PriceQuote.java" totalNumberOfTokens="117"/>
+    <file path="/workspace/scratch/f00e875bb865/SWE439_Experimental_Baselines/clinic-appointments/src/main/java/swe439/clinic/Receipt.java" totalNumberOfTokens="99"/>
+    <file path="/workspace/scratch/f00e875bb865/SWE439_Experimental_Baselines/clinic-appointments/src/main/java/swe439/clinic/Reminder.java" totalNumberOfTokens="73"/>
+    <file path="/workspace/scratch/f00e875bb865/SWE439_Experimental_Baselines/clinic-appointments/src/main/java/swe439/clinic/ReminderQueue.java" totalNumberOfTokens="96"/>
+    <file path="/workspace/scratch/f00e875bb865/SWE439_Experimental_Baselines/clinic-appointments/src/main/java/swe439/clinic/Room.java" totalNumberOfTokens="95"/>
+    <file path="/workspace/scratch/f00e875bb865/SWE439_Experimental_Baselines/clinic-appointments/src/main/java/swe439/clinic/ScheduleBook.java" totalNumberOfTokens="302"/>
+    <file path="/workspace/scratch/f00e875bb865/SWE439_Experimental_Baselines/clinic-appointments/src/main/java/swe439/clinic/ServiceCatalog.java" totalNumberOfTokens="107"/>
+    <file path="/workspace/scratch/f00e875bb865/SWE439_Experimental_Baselines/clinic-appointments/src/main/java/swe439/clinic/ServiceLine.java" totalNumberOfTokens="125"/>
+    <file path="/workspace/scratch/f00e875bb865/SWE439_Experimental_Baselines/clinic-appointments/src/main/java/swe439/clinic/Specialty.java" totalNumberOfTokens="10"/>
+    <file path="/workspace/scratch/f00e875bb865/SWE439_Experimental_Baselines/clinic-appointments/src/main/java/swe439/clinic/TimeSlot.java" totalNumberOfTokens="138"/>
+    <file path="/workspace/scratch/f00e875bb865/SWE439_Experimental_Baselines/clinic-appointments/src/main/java/swe439/clinic/WaitingListEntry.java" totalNumberOfTokens="97"/>
+    <file path="/workspace/scratch/f00e875bb865/SWE439_Experimental_Baselines/clinic-appointments/src/main/java/swe439/clinic/WeeklySchedule.java" totalNumberOfTokens="153"/>
+    <duplication lines="10" tokens="104">
+        <file begintoken="2740" column="55" endcolumn="90" endline="224" endtoken="2843" line="215" path="/workspace/scratch/f00e875bb865/SWE439_Experimental_Baselines/clinic-appointments/src/main/java/swe439/clinic/ClinicOperations.java"/>
+        <file begintoken="2884" column="99" endcolumn="90" endline="239" endtoken="2987" line="230" path="/workspace/scratch/f00e875bb865/SWE439_Experimental_Baselines/clinic-appointments/src/main/java/swe439/clinic/ClinicOperations.java"/>
+        <codefragment><![CDATA[    Encounter encounter = requireEncounter(encounterId);
+    InsurancePlan insurance = encounter.getAppointment().getPatient().getInsurance();
+    long subtotal = 0;
+    for (ServiceLine line : encounter.getLines()) {
+      subtotal = Math.addExact(subtotal, line.totalCents());
+    }
+    long eligible = Math.max(0, subtotal - insurance.getEncounterDeductibleCents());
+    long insurer = Math.multiplyExact(eligible, insurance.getCoverageBasisPoints()) / 10000;
+    long patient = subtotal - insurer;
+    if (patient < 0 || insurer < 0) throw new IllegalStateException("Unbalanced billing");
+]]></codefragment>
+    </duplication>
+</pmd-cpd>

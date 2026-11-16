@@ -1,0 +1,5 @@
+Subtotal=20000, discount=2000, fees=1000, total=19000 cents
+Order O1: 2 tickets; Subtotal=20000, discount=2000, fees=1000, total=19000 cents
+O1-T1: refunded 9000 cents at 2026-11-16T11:00 (Plans changed)
+Orders=1, active tickets=1, refunded=1, net=10000 cents
+Admissions=1
